@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-yolo-preprocessing"
+version = "0.1.0"
+description = "Adaptive preprocessing pipeline for robust YOLO-based object detection in degraded images"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Machine Vision Project" }
+]
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python>=4.8",
+  "PyYAML>=6.0",
+  "ultralytics>=8.2",
+  "kagglehub>=0.3",
+  "scikit-image>=0.22",
+  "PyWavelets>=1.5",
+  "tqdm>=4.66"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100

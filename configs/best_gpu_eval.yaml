@@ -1,0 +1,45 @@
+project:
+  name: adaptive-yolo-preprocessing
+  output_dir: runs/default
+
+paths:
+  exdark: data/exdark
+  reside: data/reside
+  gopro: data/gopro
+
+degradation_thresholds:
+  low_light_mean_v: 65.0
+  blur_laplacian_var: 90.0
+  noise_std_highfreq: 22.0
+  haze_low_saturation: 60.0
+
+selection:
+  low_light:
+    - histogram_equalization
+    - contrast_stretch
+  blur:
+    - sharpen
+  noise:
+    - gaussian_denoise
+  haze:
+    - homomorphic_filter
+
+preprocessing:
+  gaussian_kernel: 5
+  lowpass_kernel: 5
+  clahe_clip: 2.0
+  clahe_tile: 8
+
+yolo:
+  model: C:/Users/khara/runs/detect/runs/train/training_runs/adaptive_yolo_student_resume/weights/best.pt
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  device: cuda:0
+
+postprocessing:
+  conf_threshold: 0.25
+  nms_iou_threshold: 0.45
+
+experiment:
+  max_images: 200
+  save_visualizations: true
